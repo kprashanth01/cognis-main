@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Custom scrollbar — only on actual scroll containers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+:root {
+  --background: #1a1a1a;
+  --surface: #242424;
+  --surface-2: #2e2e2e;
+  --foreground: #f5f5f5;
+  --muted: #808080;
+  --border: #333333;
+  --accent: #20b8cd;
+  --accent-hover: #1aa3b5;
+  --thread-max-width: 46rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cite-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.3rem;
+  margin: 0 0.1rem;
+  border-radius: 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background 120ms;
+  vertical-align: super;
+}
+
+.cite-chip:hover {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+.prose-cognis {
+  line-height: 1.75;
+  font-size: 1rem;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.prose-cognis h1, .prose-cognis h2, .prose-cognis h3 {
+  font-weight: 600;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+.prose-cognis p {
+  margin-bottom: 1em;
+}
+
+.prose-cognis code {
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25em;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.prose-cognis pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5em;
+  padding: 1em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+.prose-cognis ul, .prose-cognis ol {
+  margin-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.prose-cognis li {
+  margin-bottom: 0.3em;
+}
+
+.prose-cognis a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-cognis a:hover {
+  color: var(--accent-hover);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.thinking-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Fade-in animations ───────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.anim-fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+.anim-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+.anim-scale-in {
+  animation: scale-in 0.3s ease-out both;
+}
+
+/* ── Typing cursor ───────────────────────────────────────────── */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.typing-cursor::after {
+  content: '▋';
+  display: inline-block;
+  margin-left: 1px;
+  font-size: 0.75em;
+  vertical-align: baseline;
+  color: var(--accent);
+  animation: cursor-blink 0.7s step-end infinite;
+}
+
+/* ── Generic spinner used by buttons + step badges ───────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Source card skeleton ────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 0.5rem;
+}
+
+/* ── Prose table support ─────────────────────────────────────── */
+.prose-cognis table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: 1em;
+  font-size: 0.9em;
+}
+.prose-cognis th,
+.prose-cognis td {
+  border: 1px solid var(--border);
+  padding: 0.4em 0.75em;
+  text-align: left;
+}
+.prose-cognis th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+.prose-cognis tr:nth-child(even) td {
+  background: var(--surface);
+}
+
+/* ── Blockquote ──────────────────────────────────────────────── */
+.prose-cognis blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  margin: 0.75em 0;
+  color: var(--muted);
+  font-style: italic;
+}

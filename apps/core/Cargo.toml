@@ -1,0 +1,47 @@
+[package]
+name = "cognis-core"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cognis-core"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+reqwest = { version = "0.12", features = ["json", "stream"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "macros", "uuid", "chrono", "json"] }
+qdrant-client = "1.11"
+anyhow = "1"
+thiserror = "1"
+once_cell = "1"
+futures = "0.3"
+async-stream = "0.3"
+bytes = "1"
+url = "2"
+dotenvy = "0.15"
+
+[lib]
+name = "cognis_core"
+path = "src/lib.rs"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
+wiremock = "0.6"
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+serial_test = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

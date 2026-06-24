@@ -1,0 +1,15 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Cognis Local",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "cognis",
+      "Username": "cognis",
+      "Password": "cognis_local",
+      "SSLMode": "prefer",
+      "SavePassword": true
+    }
+  }
+}
